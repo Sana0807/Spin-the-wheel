@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Spin the Wheel</title>
+<style>
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: #0a192f;
+  color: #fff;
+  text-align: center;
+}
+
+h2 {
+  margin-top: 20px;
+}
+
+#wheel-container {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  margin: 30px auto;
+}
+
+#wheel {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 8px solid #c5a059;
+  position: relative;
+  overflow: hidden;
+  transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+}
+
+.slice {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  background: #112240;
+  transform-origin: 100% 100%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slice span {
+  transform: rotate(45deg);
+  width: 140px;
+  font-size: 13px;
+}
+
+#pointer {
+  width: 0;
+  height: 0;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-bottom: 30px solid #c5a059;
+  margin: 0 auto;
+}
+
+button {
+  background: #c5a059;
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 6px;
+  margin-top: 20px;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Spin the Wheel</h2>
+<div id="pointer"></div>
+
+<div id="wheel-container">
+  <div id="wheel"></div>
+</div>
+
+<button onclick="spinWheel()">SPIN</button>
+
+<div id="result"></div>
+
+<script>
+// 🔁 EDIT THESE FOR EACH SHORT-TERM COURSE
+const wheelItems = [
+  "Quick MCQ",
+  "One Key Term",
+  "True / False",
+  "Bonus LMS Points",
+  "Free Pass",
+  "Reflection Line",
+  "Concept Check",
+  "Extra Resource"
+];
+
+const wheel = document.getElementById("wheel");
+const result = document.getElementById("result");
+const sliceAngle = 360 / wheelItems.length;
+let rotation = 0;
+
+// Build wheel
+wheelItems.forEach((item, index) => {
+  const slice = document.createElement("div");
+  slice.className = "slice";
+  slice.style.transform = `rotate(${index * sliceAngle}deg)`;
+  slice.style.background = index % 2 === 0 ? "#112240" : "#1b2f55";
+
+  const text = document.createElement("span");
+  text.innerText = item;
+
+  slice.appendChild(text);
+  wheel.appendChild(slice);
+});
+
+function spinWheel() {
+  const spinAmount = Math.floor(Math.random() * 360) + 1440;
+  rotation += spinAmount;
+  wheel.style.transform = `rotate(${rotation}deg)`;
+
+  const selectedIndex =
+    Math.floor(((360 - (rotation % 360)) % 360) / sliceAngle);
+
+  setTimeout(() => {
+    result.innerHTML = "Result: <strong>" + wheelItems[selectedIndex] + "</strong>";
+  }, 4000);
+}
+</script>
+
+</body>
+</html>
